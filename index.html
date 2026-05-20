@@ -7,13 +7,7 @@
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0f0f0f; --surface:#181818; --border:#2a2a2a; --border-hover:#3a3a3a;
-  --text:#f0f0f0; --muted:#888; --accent:#c8f135; --accent-dim:rgba(200,241,53,0.12);
-  --accent-border:rgba(200,241,53,0.3); --success:#34d399; --success-dim:rgba(52,211,153,0.12);
-  --error:#f87171; --error-dim:rgba(248,113,113,0.12); --info:#60a5fa; --info-dim:rgba(96,165,250,0.1);
-  --radius:10px; --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif;
-}
+:root{--bg:#0f0f0f;--surface:#181818;--border:#2a2a2a;--border-hover:#3a3a3a;--text:#f0f0f0;--muted:#888;--accent:#c8f135;--accent-dim:rgba(200,241,53,0.12);--accent-border:rgba(200,241,53,0.3);--success:#34d399;--success-dim:rgba(52,211,153,0.12);--error:#f87171;--error-dim:rgba(248,113,113,0.12);--info:#60a5fa;--info-dim:rgba(96,165,250,0.1);--radius:10px;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem 4rem;}
 header{width:100%;max-width:640px;margin-bottom:2rem;display:flex;align-items:baseline;gap:12px;}
@@ -22,412 +16,262 @@ header span{font-family:var(--mono);font-size:11px;color:var(--accent);backgroun
 .container{width:100%;max-width:640px;display:flex;flex-direction:column;gap:12px;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;}
 .card-label{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;}
-.settings-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
-.settings-toggle span{font-size:14px;color:var(--muted);}
-.settings-body{display:none;margin-top:16px;}
-.settings-body.open{display:block;}
+.stoggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
+.stoggle span{font-size:14px;color:var(--muted);}
+.sbody{display:none;margin-top:16px;}
+.sbody.open{display:block;}
 label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:var(--mono);}
-input[type=text],input[type=number],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:13px;padding:9px 12px;outline:none;transition:border-color 0.2s;margin-bottom:12px;}
-input[type=text]:focus,input[type=number]:focus,input[type=password]:focus{border-color:var(--accent);}
-.save-btn{background:transparent;border:1px solid var(--border-hover);border-radius:6px;color:var(--muted);font-family:var(--mono);font-size:12px;padding:7px 14px;cursor:pointer;transition:all 0.2s;}
-.save-btn:hover{border-color:var(--accent);color:var(--accent);}
-.upload-zone{border:1.5px dashed var(--border-hover);border-radius:var(--radius);padding:2.5rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg);}
-.upload-zone:hover,.upload-zone.dragover{border-color:var(--accent);background:var(--accent-dim);}
-.upload-zone.has-file{border-color:var(--success);background:var(--success-dim);border-style:solid;}
-.upload-zone p{font-size:14px;color:var(--muted);}
-.filename{font-family:var(--mono);font-size:13px;color:var(--success);margin-top:4px;}
+input[type=text],input[type=number],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:13px;padding:9px 12px;outline:none;margin-bottom:12px;transition:border-color 0.2s;}
+input:focus{border-color:var(--accent);}
+.sbtn{background:transparent;border:1px solid var(--border-hover);border-radius:6px;color:var(--muted);font-family:var(--mono);font-size:12px;padding:7px 14px;cursor:pointer;}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);}
+.uzone{border:1.5px dashed var(--border-hover);border-radius:var(--radius);padding:2.5rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg);}
+.uzone:hover,.uzone.drag{border-color:var(--accent);background:var(--accent-dim);}
+.uzone.ok{border-color:var(--success);background:var(--success-dim);border-style:solid;}
+.uzone p{font-size:14px;color:var(--muted);}
 input[type=file]{display:none;}
-.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.btn-main{width:100%;background:var(--accent);color:#0f0f0f;border:none;border-radius:var(--radius);font-family:var(--mono);font-size:14px;font-weight:500;padding:14px;cursor:pointer;transition:all 0.15s;margin-top:12px;}
-.btn-main:hover{opacity:0.9;}
-.btn-main:disabled{opacity:0.35;cursor:not-allowed;}
-.btn-secondary{width:100%;background:var(--success-dim);color:var(--success);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius);font-family:var(--mono);font-size:14px;font-weight:500;padding:14px;cursor:pointer;transition:all 0.15s;display:none;}
-.btn-secondary:disabled{opacity:0.5;cursor:not-allowed;}
-.btn-reset{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border-hover);border-radius:var(--radius);font-family:var(--mono);font-size:13px;padding:10px;cursor:pointer;display:none;}
-.btn-reset:hover{border-color:var(--text);color:var(--text);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.bmain{width:100%;background:var(--accent);color:#0f0f0f;border:none;border-radius:var(--radius);font-family:var(--mono);font-size:14px;font-weight:500;padding:14px;cursor:pointer;margin-top:12px;}
+.bmain:disabled{opacity:0.35;cursor:not-allowed;}
+.bsec{width:100%;background:var(--success-dim);color:var(--success);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius);font-family:var(--mono);font-size:14px;font-weight:500;padding:14px;cursor:pointer;display:none;}
+.bsec:disabled{opacity:0.5;cursor:not-allowed;}
+.breset{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border-hover);border-radius:var(--radius);font-family:var(--mono);font-size:13px;padding:10px;cursor:pointer;display:none;}
 .status{border-radius:var(--radius);padding:12px 16px;font-size:13px;font-family:var(--mono);display:none;line-height:1.5;white-space:pre-line;}
 .status.info{background:var(--info-dim);color:var(--info);border:1px solid rgba(96,165,250,0.2);display:block;}
 .status.success{background:var(--success-dim);color:var(--success);border:1px solid rgba(52,211,153,0.2);display:block;}
 .status.error{background:var(--error-dim);color:var(--error);border:1px solid rgba(248,113,113,0.2);display:block;}
 .preview{display:none;}
 .preview.open{display:block;}
-.preview-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
-.preview-meta{font-size:13px;color:var(--muted);}
-.preview-meta strong{color:var(--text);}
-.profit-badge{font-family:var(--mono);font-size:12px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);padding:3px 10px;border-radius:20px;}
-.item{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px;}
-.item-name{font-size:13px;font-weight:500;margin-bottom:6px;}
-.item-part{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px;}
-.item-nums{display:flex;gap:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex-wrap:wrap;}
-.item-nums .sell{color:var(--success);}
-.totals-row{display:flex;gap:16px;padding:12px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:8px;margin-top:4px;font-family:var(--mono);font-size:13px;flex-wrap:wrap;}
-.totals-row span{color:var(--muted);}
-.totals-row strong{color:var(--accent);}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.pm{font-size:13px;color:var(--muted);}
+.pm strong{color:var(--text);}
+.pb{font-family:var(--mono);font-size:12px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);padding:3px 10px;border-radius:20px;}
+.itm{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px;}
+.iname{font-size:13px;font-weight:500;margin-bottom:6px;}
+.ipart{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px;}
+.inums{display:flex;gap:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex-wrap:wrap;}
+.inums .sell{color:var(--success);}
+.totrow{display:flex;gap:16px;padding:12px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:8px;margin-top:4px;font-family:var(--mono);font-size:13px;flex-wrap:wrap;}
+.totrow span{color:var(--muted);}
+.totrow strong{color:var(--accent);}
 hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
-.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(15,15,15,0.3);border-top-color:#0f0f0f;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px;}
-@keyframes spin{to{transform:rotate(360deg);}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(15,15,15,0.3);border-top-color:#0f0f0f;border-radius:50%;animation:sp 0.7s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes sp{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body>
-<header>
-  <h1>PDF → Google Sheets</h1>
-  <span>Sales Engineer · Kenai</span>
-</header>
+<header><h1>PDF → Google Sheets</h1><span>Sales Engineer · Kenai</span></header>
 <div class="container">
   <div class="card">
-    <div class="settings-toggle" onclick="toggleSettings()">
-      <span>⚙ Настройки</span><span>▼</span>
-    </div>
-    <div class="settings-body" id="settings-body">
+    <div class="stoggle" onclick="tog()"><span>⚙ Настройки</span><span>▼</span></div>
+    <div class="sbody" id="sb">
+      <div style="font-size:12px;color:var(--muted);padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:12px;">Anthropic API Key сохраняется только на время сессии браузера.</div>
       <label>Anthropic API Key</label>
-      <input type="password" id="anthropic-key" placeholder="sk-ant-..." />
+      <input type="password" id="akey" placeholder="sk-ant-..." />
       <label>Google Client ID</label>
-      <input type="text" id="google-client-id" placeholder="xxxxxx.apps.googleusercontent.com" />
+      <input type="text" id="gcid" placeholder="xxxxxx.apps.googleusercontent.com" />
       <label>Ссылка на Google Sheets</label>
-      <input type="text" id="sheets-url" placeholder="https://docs.google.com/spreadsheets/d/..." />
-      <button class="save-btn" onclick="saveSettings()">Сохранить настройки</button>
-      <div class="status" id="settings-status" style="margin-top:10px;"></div>
+      <input type="text" id="surl" placeholder="https://docs.google.com/spreadsheets/d/..." />
+      <button class="sbtn" onclick="save()">Сохранить настройки</button>
+      <div class="status" id="sstatus" style="margin-top:10px;"></div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-label">Новый счёт</div>
-    <div class="upload-zone" id="upload-zone"
-         onclick="document.getElementById('file-input').click()"
-         ondragover="ev(event,'over')" ondragleave="ev(event,'leave')" ondrop="ev(event,'drop')">
+    <div class="uzone" id="uz" onclick="document.getElementById('fi').click()" ondragover="dv(event,'o')" ondragleave="dv(event,'l')" ondrop="dv(event,'d')">
       <div style="font-size:28px;margin-bottom:10px;">📄</div>
       <p>Нажми или перетащи PDF счёта</p>
       <p style="font-size:12px;margin-top:4px;">Quotation · Invoice · Proforma · Order Confirmation</p>
     </div>
-    <input type="file" id="file-input" accept=".pdf" onchange="handleFile(this)" />
+    <input type="file" id="fi" accept=".pdf" onchange="hf(this)" />
     <hr/>
-    <div class="fields-row">
-      <div>
-        <label>Наценка %</label>
-        <input type="number" id="markup" value="20" min="0" max="999" step="1" style="margin-bottom:0;" />
-      </div>
-      <div>
-        <label>Project ID</label>
-        <input type="text" id="project-id" placeholder="OZ-MAY26" style="margin-bottom:0;" />
-      </div>
+    <div class="frow">
+      <div><label>Наценка %</label><input type="number" id="mk" value="20" min="0" max="999" style="margin-bottom:0;" /></div>
+      <div><label>Project ID</label><input type="text" id="pid" placeholder="OZ-MAY26" style="margin-bottom:0;" /></div>
     </div>
-    <button class="btn-main" id="parse-btn" onclick="parsePDF()" disabled>Распознать PDF</button>
+    <button class="bmain" id="pb" onclick="parse()" disabled>Распознать PDF</button>
   </div>
 
-  <div class="card preview" id="preview">
+  <div class="card preview" id="prev">
     <div class="card-label">Распознано</div>
-    <div class="preview-header">
-      <div class="preview-meta" id="doc-meta"></div>
-      <div class="profit-badge" id="markup-badge"></div>
-    </div>
-    <div id="items-list"></div>
-    <div class="totals-row" id="totals-row"></div>
+    <div class="ph"><div class="pm" id="dmeta"></div><div class="pb" id="mbadge"></div></div>
+    <div id="ilist"></div>
+    <div class="totrow" id="trow"></div>
   </div>
 
-  <button class="btn-secondary" id="sheets-btn" onclick="uploadToSheets()">↑ Записать в Google Sheets</button>
-  <button class="btn-reset" id="reset-btn" onclick="resetApp()">↺ Новый счёт</button>
-  <div class="status" id="main-status"></div>
+  <button class="bsec" id="wb" onclick="upload()">↑ Записать в Google Sheets</button>
+  <button class="breset" id="rb" onclick="reset()">↺ Новый счёт</button>
+  <div class="status" id="ms"></div>
 </div>
 
 <script>
-let pdfBase64 = null, parsedData = null, authToken = null;
+var pdf64=null, pdata=null, tok=null;
+var PROXY='https://kenai-pdf-proxy.i9030138800.workers.dev';
 
-function loadSettings() {
-  ['google-client-id','sheets-url'].forEach(function(id) {
-    var v = localStorage.getItem(id);
-    if (v) document.getElementById(id).value = v;
-  });
-  // Don't load API key from storage for security - user enters each session
+function load(){
+  ['gcid','surl'].forEach(function(id){var v=localStorage.getItem(id);if(v)document.getElementById(id).value=v;});
+  var k=sessionStorage.getItem('akey');if(k)document.getElementById('akey').value=k;
 }
-
-function saveSettings() {
-  ['google-client-id','sheets-url'].forEach(function(id) {
-    var v = document.getElementById(id).value.trim();
-    if (v) localStorage.setItem(id, v);
-  });
-  // Store API key in sessionStorage only (cleared when browser closes)
-  var key = document.getElementById('anthropic-key').value.trim();
-  if (key) sessionStorage.setItem('anthropic-key', key);
-  var el = document.getElementById('settings-status');
-  el.className = 'status success'; el.textContent = '✓ Сохранено';
-  setTimeout(function() { el.className = 'status'; }, 2000);
+function save(){
+  ['gcid','surl'].forEach(function(id){var v=document.getElementById(id).value.trim();if(v)localStorage.setItem(id,v);});
+  var k=document.getElementById('akey').value.trim();if(k)sessionStorage.setItem('akey',k);
+  var el=document.getElementById('sstatus');el.className='status success';el.textContent='✓ Сохранено';
+  setTimeout(function(){el.className='status';},2000);
 }
+function tog(){document.getElementById('sb').classList.toggle('open');}
+function st(id,type,msg){var el=document.getElementById(id);el.className='status '+type;el.textContent=msg;}
 
-function toggleSettings() {
-  document.getElementById('settings-body').classList.toggle('open');
+function dv(e,t){
+  e.preventDefault();var z=document.getElementById('uz');
+  if(t==='o')z.classList.add('drag');
+  else if(t==='l')z.classList.remove('drag');
+  else{z.classList.remove('drag');var f=e.dataTransfer.files[0];if(f&&f.type==='application/pdf')pf(f);}
 }
-
-function showStatus(id, type, msg) {
-  var el = document.getElementById(id);
-  el.className = 'status ' + type;
-  el.textContent = msg;
+function hf(i){if(i.files[0])pf(i.files[0]);}
+function pf(file){
+  var z=document.getElementById('uz');z.classList.add('ok');
+  z.innerHTML='<div style="font-size:28px;margin-bottom:10px;">✅</div><p style="font-family:var(--mono);font-size:13px;color:var(--success);">'+file.name+'</p><p style="font-size:12px;color:var(--muted);margin-top:4px;">'+(file.size/1024).toFixed(0)+' KB</p>';
+  var r=new FileReader();
+  r.onload=function(e){pdf64=e.target.result.split(',')[1];document.getElementById('pb').disabled=false;};
+  r.readAsDataURL(file);
 }
+function sn(v){var c=String(v).replace(/[$€£,\s]/g,'');var n=parseFloat(c);return isNaN(n)?0:n;}
+function fm(n,cur){return (cur||'')+' '+Number(n).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});}
 
-function ev(e, type) {
-  e.preventDefault();
-  var z = document.getElementById('upload-zone');
-  if (type === 'over') z.classList.add('dragover');
-  else if (type === 'leave') z.classList.remove('dragover');
-  else if (type === 'drop') {
-    z.classList.remove('dragover');
-    var f = e.dataTransfer.files[0];
-    if (f && f.type === 'application/pdf') processFile(f);
-  }
-}
-
-function handleFile(input) {
-  if (input.files[0]) processFile(input.files[0]);
-}
-
-function processFile(file) {
-  var zone = document.getElementById('upload-zone');
-  zone.classList.add('has-file');
-  zone.innerHTML = '<div style="font-size:28px;margin-bottom:10px;">✅</div><p class="filename">' + file.name + '</p><p style="font-size:12px;color:var(--muted);margin-top:4px;">' + (file.size/1024).toFixed(0) + ' KB · нажми чтобы заменить</p>';
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    pdfBase64 = e.target.result.split(',')[1];
-    document.getElementById('parse-btn').disabled = false;
-  };
-  reader.readAsDataURL(file);
-}
-
-function safeNum(val) {
-  if (val === null || val === undefined) return 0;
-  var cleaned = String(val).replace(/[$€£,\s]/g, '');
-  var num = parseFloat(cleaned);
-  return isNaN(num) ? 0 : num;
-}
-
-async function parsePDF() {
-  if (!pdfBase64) return;
-  var apiKey = sessionStorage.getItem('anthropic-key') || document.getElementById('anthropic-key').value.trim();
-  if (!apiKey) {
-    showStatus('main-status','error','Укажи Anthropic API Key в настройках');
-    toggleSettings(); return;
-  }
-  var markup = parseFloat(document.getElementById('markup').value) || 20;
-  var projectId = document.getElementById('project-id').value.trim() || 'TBD';
-  var btn = document.getElementById('parse-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Распознаю...';
-  showStatus('main-status', 'info', 'Отправляю PDF в Claude...');
-
-  try {
-    var resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-client-side-allow-unsafe': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 2000,
-        messages: [{
-          role: 'user',
-          content: [
-            { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdfBase64 } },
-            { type: 'text', text: 'Extract data from this supplier document. Return ONLY valid JSON, no markdown, no backticks.\n{\n  "supplier": "company name",\n  "supplierVat": "VAT number or n/a",\n  "supplierEmail": "email or n/a",\n  "supplierPhone": "phone number or n/a",\n  "supplierCountry": "country or n/a",\n  "docType": "Quotation|Proforma Invoice|Invoice|Order Confirmation|Other",\n  "docNumber": "document number",\n  "currency": "EUR|USD|AED|etc",\n  "docDate": "DD.MM.YYYY or n/a",\n  "items": [\n    { "description": "concise description max 80 chars", "partNumber": "part number or n/a", "coo": "country of origin or n/a", "qty": 1, "unitPrice": 0.00 }\n  ]\n}\nIMPORTANT: unitPrice and qty must be plain numbers, strip $ € £ and commas. Project ID: "' + projectId + '".' }
-          ]
-        }]
+async function parse(){
+  if(!pdf64)return;
+  var ak=sessionStorage.getItem('akey')||document.getElementById('akey').value.trim();
+  if(!ak){st('ms','error','Укажи Anthropic API Key в настройках');tog();return;}
+  var mk=parseFloat(document.getElementById('mk').value)||20;
+  var pid=document.getElementById('pid').value.trim()||'TBD';
+  var btn=document.getElementById('pb');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Распознаю...';
+  st('ms','info','Отправляю PDF в Claude...');
+  try{
+    var prompt='Extract data from this supplier document. Return ONLY valid JSON, no markdown, no backticks.\n{"supplier":"company name","supplierVat":"VAT or n/a","supplierEmail":"email or n/a","supplierPhone":"phone or n/a","supplierCountry":"country or n/a","docType":"Quotation|Proforma Invoice|Invoice|Order Confirmation|Other","docNumber":"doc number","currency":"EUR|USD|AED|etc","docDate":"DD.MM.YYYY or n/a","items":[{"description":"max 80 chars","partNumber":"or n/a","coo":"or n/a","qty":1,"unitPrice":0.00}]}\nIMPORTANT: strip $ € £ commas from numbers. Project ID: "'+pid+'".';
+    var resp=await fetch(PROXY,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        apiKey:ak,
+        payload:{model:'claude-sonnet-4-5',max_tokens:2000,messages:[{role:'user',content:[
+          {type:'document',source:{type:'base64',media_type:'application/pdf',data:pdf64}},
+          {type:'text',text:prompt}
+        ]}]}
       })
     });
-
-    var data = await resp.json();
-    if (!resp.ok) throw new Error(data.error?.message || 'API error');
-    var text = data.content.filter(function(b) { return b.type === 'text'; }).map(function(b) { return b.text; }).join('');
-    var parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
-
-    // Calculate values
-    var multiplier = 1 + markup / 100;
-    var supplierDocId = parsed.docType + ' ' + parsed.docNumber;
-    var safePhone = parsed.supplierPhone && parsed.supplierPhone !== 'n/a' ? "'" + parsed.supplierPhone : parsed.supplierPhone;
-
-    parsed.itemRows = parsed.items.map(function(item, idx) {
-      var unitPrice = safeNum(item.unitPrice);
-      var qty = safeNum(item.qty);
-      var supplierTotal = parseFloat((qty * unitPrice).toFixed(2));
-      var unitSell = parseFloat((unitPrice * multiplier).toFixed(2));
-      return [
-        projectId + '_' + (idx + 1),
-        projectId, supplierDocId, parsed.docDate, parsed.supplier,
-        item.description, item.partNumber, item.coo,
-        qty, parsed.currency, unitPrice, supplierTotal, unitSell
-      ];
+    var d=await resp.json();
+    if(!resp.ok)throw new Error(d.error&&d.error.message?d.error.message:'API error');
+    var txt=d.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
+    var parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    var mul=1+mk/100;
+    var sdid=parsed.docType+' '+parsed.docNumber;
+    var sp=parsed.supplierPhone&&parsed.supplierPhone!=='n/a'?"'"+parsed.supplierPhone:parsed.supplierPhone;
+    parsed.itemRows=parsed.items.map(function(item,idx){
+      var up=sn(item.unitPrice),q=sn(item.qty);
+      var st2=parseFloat((q*up).toFixed(2)),us=parseFloat((up*mul).toFixed(2));
+      return [pid+'_'+(idx+1),pid,sdid,parsed.docDate,parsed.supplier,item.description,item.partNumber,item.coo,q,parsed.currency,up,st2,us];
     });
-
-    parsed.companyRow = [parsed.supplier, 'Supplier', parsed.supplierVat, parsed.supplierCountry, '', parsed.supplierEmail, safePhone, ''];
-    parsed.markup = markup;
-    parsed.projectId = projectId;
-    parsedData = parsed;
-
-    renderPreview(parsed);
-    document.getElementById('main-status').className = 'status';
-    btn.innerHTML = '↺ Распознать снова';
-    btn.disabled = false;
-  } catch(e) {
-    showStatus('main-status', 'error', 'Ошибка: ' + e.message);
-    btn.innerHTML = 'Распознать PDF';
-    btn.disabled = false;
-  }
+    parsed.companyRow=[parsed.supplier,'Supplier',parsed.supplierVat,parsed.supplierCountry,'',parsed.supplierEmail,sp,''];
+    parsed.markup=mk;parsed.projectId=pid;pdata=parsed;
+    render(parsed);
+    document.getElementById('ms').className='status';
+    btn.innerHTML='↺ Распознать снова';btn.disabled=false;
+  }catch(e){st('ms','error','Ошибка: '+e.message);btn.innerHTML='Распознать PDF';btn.disabled=false;}
 }
 
-function fmt(n, cur) {
-  return (cur||'') + ' ' + Number(n).toLocaleString('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:2});
-}
-
-function renderPreview(data) {
-  document.getElementById('doc-meta').innerHTML = '<strong>' + data.supplier + '</strong> &nbsp;·&nbsp; ' + data.docType + ' ' + data.docNumber + ' &nbsp;·&nbsp; ' + data.currency + ' &nbsp;·&nbsp; ' + data.docDate;
-  document.getElementById('markup-badge').textContent = '+' + data.markup + '%';
-  var html = '';
-  data.items.forEach(function(item, i) {
-    var unitPrice = safeNum(item.unitPrice);
-    var qty = safeNum(item.qty);
-    var supplierTotal = qty * unitPrice;
-    var sellTotal = supplierTotal * (1 + data.markup/100);
-    html += '<div class="item"><div class="item-name">' + (i+1) + '. ' + item.description + '</div>';
-    if (item.partNumber !== 'n/a') html += '<div class="item-part">' + item.partNumber + '</div>';
-    html += '<div class="item-nums"><span>qty ' + qty + '</span>';
-    html += '<span>закупка ' + fmt(supplierTotal, data.currency) + '</span>';
-    html += '<span class="sell">продажа ' + fmt(sellTotal, data.currency) + '</span>';
-    html += '<span>profit ' + data.markup + '%</span></div></div>';
+function render(d){
+  document.getElementById('dmeta').innerHTML='<strong>'+d.supplier+'</strong> &nbsp;·&nbsp; '+d.docType+' '+d.docNumber+' &nbsp;·&nbsp; '+d.currency+' &nbsp;·&nbsp; '+d.docDate;
+  document.getElementById('mbadge').textContent='+'+d.markup+'%';
+  var html='';
+  d.items.forEach(function(item,i){
+    var up=sn(item.unitPrice),q=sn(item.qty),st2=q*up,sell=st2*(1+d.markup/100);
+    html+='<div class="itm"><div class="iname">'+(i+1)+'. '+item.description+'</div>';
+    if(item.partNumber!=='n/a')html+='<div class="ipart">'+item.partNumber+'</div>';
+    html+='<div class="inums"><span>qty '+q+'</span><span>закупка '+fm(st2,d.currency)+'</span><span class="sell">продажа '+fm(sell,d.currency)+'</span><span>profit '+d.markup+'%</span></div></div>';
   });
-  document.getElementById('items-list').innerHTML = html;
-  var totalS = data.items.reduce(function(s,i) { return s + safeNum(i.qty) * safeNum(i.unitPrice); }, 0);
-  var totalSell = totalS * (1 + data.markup/100);
-  document.getElementById('totals-row').innerHTML =
-    '<span>Закупка: <strong>' + fmt(totalS, data.currency) + '</strong></span>' +
-    '<span>Продажа: <strong>' + fmt(totalSell, data.currency) + '</strong></span>' +
-    '<span>Profit: <strong>' + fmt(totalSell - totalS, data.currency) + '</strong></span>';
-  document.getElementById('preview').classList.add('open');
-  document.getElementById('sheets-btn').style.display = 'block';
-  document.getElementById('reset-btn').style.display = 'block';
+  document.getElementById('ilist').innerHTML=html;
+  var ts=d.items.reduce(function(s,i){return s+sn(i.qty)*sn(i.unitPrice);},0);
+  var tsl=ts*(1+d.markup/100);
+  document.getElementById('trow').innerHTML='<span>Закупка: <strong>'+fm(ts,d.currency)+'</strong></span><span>Продажа: <strong>'+fm(tsl,d.currency)+'</strong></span><span>Profit: <strong>'+fm(tsl-ts,d.currency)+'</strong></span>';
+  document.getElementById('prev').classList.add('open');
+  document.getElementById('wb').style.display='block';
+  document.getElementById('rb').style.display='block';
 }
 
-function resetApp() {
-  pdfBase64 = null; parsedData = null;
-  var zone = document.getElementById('upload-zone');
-  zone.className = 'upload-zone';
-  zone.innerHTML = '<div style="font-size:28px;margin-bottom:10px;">📄</div><p>Нажми или перетащи PDF счёта</p><p style="font-size:12px;margin-top:4px;">Quotation · Invoice · Proforma · Order Confirmation</p>';
-  document.getElementById('file-input').value = '';
-  var btn = document.getElementById('parse-btn');
-  btn.disabled = true; btn.innerHTML = 'Распознать PDF';
-  document.getElementById('sheets-btn').style.display = 'none';
-  document.getElementById('sheets-btn').textContent = '↑ Записать в Google Sheets';
-  document.getElementById('sheets-btn').disabled = false;
-  document.getElementById('reset-btn').style.display = 'none';
-  document.getElementById('preview').classList.remove('open');
-  document.getElementById('items-list').innerHTML = '';
-  document.getElementById('main-status').className = 'status';
-  document.getElementById('project-id').value = '';
+function reset(){
+  pdf64=null;pdata=null;
+  var z=document.getElementById('uz');z.className='uzone';
+  z.innerHTML='<div style="font-size:28px;margin-bottom:10px;">📄</div><p>Нажми или перетащи PDF счёта</p><p style="font-size:12px;margin-top:4px;">Quotation · Invoice · Proforma · Order Confirmation</p>';
+  document.getElementById('fi').value='';
+  var btn=document.getElementById('pb');btn.disabled=true;btn.innerHTML='Распознать PDF';
+  document.getElementById('wb').style.display='none';document.getElementById('wb').textContent='↑ Записать в Google Sheets';document.getElementById('wb').disabled=false;
+  document.getElementById('rb').style.display='none';
+  document.getElementById('prev').classList.remove('open');
+  document.getElementById('ilist').innerHTML='';
+  document.getElementById('ms').className='status';
+  document.getElementById('pid').value='';
 }
 
-async function uploadToSheets() {
-  var clientId = localStorage.getItem('google-client-id') || document.getElementById('google-client-id').value.trim();
-  var sheetsUrl = localStorage.getItem('sheets-url') || document.getElementById('sheets-url').value.trim();
-  if (!clientId || !sheetsUrl) { showStatus('main-status','error','Укажи Google Client ID и ссылку на Sheets в настройках'); toggleSettings(); return; }
-  var spreadsheetId = (sheetsUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/) || [])[1];
-  if (!spreadsheetId) { showStatus('main-status','error','Неверная ссылка на Google Sheets'); return; }
-
-  if (!authToken) {
-    showStatus('main-status','info','Открываю окно авторизации Google...');
-    try { authToken = await getGoogleToken(clientId); }
-    catch(e) { showStatus('main-status','error','Ошибка авторизации: ' + e.message); return; }
+async function upload(){
+  var cid=localStorage.getItem('gcid')||document.getElementById('gcid').value.trim();
+  var su=localStorage.getItem('surl')||document.getElementById('surl').value.trim();
+  if(!cid||!su){st('ms','error','Укажи Google Client ID и ссылку на Sheets в настройках');tog();return;}
+  var sid=(su.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/)||[])[1];
+  if(!sid){st('ms','error','Неверная ссылка на Google Sheets');return;}
+  if(!tok){
+    st('ms','info','Открываю окно авторизации Google...');
+    try{tok=await gtoken(cid);}catch(e){st('ms','error','Ошибка авторизации: '+e.message);return;}
   }
-
-  var btn = document.getElementById('sheets-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner" style="border-top-color:var(--success);border-color:rgba(52,211,153,0.3);"></span>Записываю...';
-  showStatus('main-status','info','Записываю в Google Sheets...');
-
-  try {
-    // Write Items A:M
-    var itemsResult = await sheetsAppend(spreadsheetId, 'Items!A:M', parsedData.itemRows, authToken);
-
-    // Write formulas to O:U
-    if (itemsResult && itemsResult.updates && itemsResult.updates.updatedRange) {
-      var rangeStr = itemsResult.updates.updatedRange;
-      var m = rangeStr.match(/A(\d+)/);
-      if (m) {
-        var startRow = parseInt(m[1]);
-        var formulaRows = parsedData.itemRows.map(function(_, idx) {
-          var r = startRow + idx;
-          return [
-            '=IF(N'+r+'<>"",N'+r+',M'+r+')',
-            '=IF(I'+r+'<>"",I'+r+'*O'+r+',"")',
-            0,
-            '=IF(P'+r+'<>"",P'+r+'*Q'+r+',"")',
-            '=IF(P'+r+'<>"",P'+r+'+R'+r+',"")',
-            '=IF(P'+r+'<>"",P'+r+'-L'+r+',"")',
-            '=IFERROR(IF(L'+r+'<>"",T'+r+'/L'+r+',""),"")'
-          ];
+  var btn=document.getElementById('wb');btn.disabled=true;
+  btn.innerHTML='<span class="spin" style="border-top-color:var(--success);border-color:rgba(52,211,153,0.3);"></span>Записываю...';
+  st('ms','info','Записываю в Google Sheets...');
+  try{
+    var ir=await sapp(sid,'Items!A:M',pdata.itemRows,tok);
+    if(ir&&ir.updates&&ir.updates.updatedRange){
+      var m=ir.updates.updatedRange.match(/A(\d+)/);
+      if(m){
+        var sr=parseInt(m[1]);
+        var fr=pdata.itemRows.map(function(_,idx){
+          var r=sr+idx;
+          return ['=IF(N'+r+'<>"",N'+r+',M'+r+')','=IF(I'+r+'<>"",I'+r+'*O'+r+',"")',0,'=IF(P'+r+'<>"",P'+r+'*Q'+r+',"")',
+            '=IF(P'+r+'<>"",P'+r+'+R'+r+',"")', '=IF(P'+r+'<>"",P'+r+'-L'+r+',"")',
+            '=IFERROR(IF(L'+r+'<>"",T'+r+'/L'+r+',""),"")'];
         });
-        var formulaRange = 'Items!O' + startRow + ':U' + (startRow + parsedData.itemRows.length - 1);
-        await sheetsUpdate(spreadsheetId, formulaRange, formulaRows, authToken);
+        await supd(sid,'Items!O'+sr+':U'+(sr+pdata.itemRows.length-1),fr,tok);
       }
     }
-
-    // Write Companies
-    if (parsedData.companyRow && parsedData.companyRow[0]) {
-      await sheetsAppend(spreadsheetId, 'Companies!A:H', [parsedData.companyRow], authToken);
-    }
-
-    showStatus('main-status','success', '✓ Готово! Записано ' + parsedData.itemRows.length + ' позиций в Items + данные поставщика в Companies.\nПроверь таблицу.');
-    btn.textContent = '✓ Записано';
-  } catch(e) {
-    showStatus('main-status','error','Ошибка записи: ' + e.message);
-    btn.innerHTML = '↑ Записать в Google Sheets';
-    btn.disabled = false;
-  }
+    if(pdata.companyRow&&pdata.companyRow[0])await sapp(sid,'Companies!A:H',[pdata.companyRow],tok);
+    st('ms','success','✓ Готово! Записано '+pdata.itemRows.length+' позиций в Items + данные поставщика в Companies.\nПроверь таблицу.');
+    btn.textContent='✓ Записано';
+  }catch(e){st('ms','error','Ошибка записи: '+e.message);btn.innerHTML='↑ Записать в Google Sheets';btn.disabled=false;}
 }
 
-function getGoogleToken(clientId) {
-  return new Promise(function(resolve, reject) {
-    try {
-      var client = google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
-        scope: 'https://www.googleapis.com/auth/spreadsheets',
-        callback: function(response) {
-          if (response.error) reject(new Error(response.error));
-          else resolve(response.access_token);
-        },
-        error_callback: function(error) {
-          reject(new Error(error.message || 'Auth error'));
-        }
+function gtoken(cid){
+  return new Promise(function(res,rej){
+    try{
+      var c=google.accounts.oauth2.initTokenClient({
+        client_id:cid,scope:'https://www.googleapis.com/auth/spreadsheets',
+        callback:function(r){if(r.error)rej(new Error(r.error));else res(r.access_token);},
+        error_callback:function(e){rej(new Error(e.message||'Auth error'));}
       });
-      client.requestAccessToken();
-    } catch(e) {
-      reject(new Error('Google Identity Services не загрузился: ' + e.message));
-    }
+      c.requestAccessToken();
+    }catch(e){rej(new Error('Google Identity Services не загрузился: '+e.message));}
   });
 }
 
-async function sheetsAppend(spreadsheetId, range, values, token) {
-  var url = 'https://sheets.googleapis.com/v4/spreadsheets/' + spreadsheetId + '/values/' + encodeURIComponent(range) + ':append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS';
-  var resp = await fetch(url, {
-    method: 'POST',
-    headers: {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'},
-    body: JSON.stringify({values: values})
-  });
-  var json = await resp.json();
-  if (!resp.ok) throw new Error(json.error && json.error.message ? json.error.message : resp.statusText);
-  return json;
+async function sapp(sid,range,values,token){
+  var url='https://sheets.googleapis.com/v4/spreadsheets/'+sid+'/values/'+encodeURIComponent(range)+':append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS';
+  var r=await fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({values:values})});
+  var j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message?j.error.message:r.statusText);return j;
+}
+async function supd(sid,range,values,token){
+  var url='https://sheets.googleapis.com/v4/spreadsheets/'+sid+'/values/'+encodeURIComponent(range)+'?valueInputOption=USER_ENTERED';
+  var r=await fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({values:values})});
+  var j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message?j.error.message:r.statusText);return j;
 }
 
-async function sheetsUpdate(spreadsheetId, range, values, token) {
-  var url = 'https://sheets.googleapis.com/v4/spreadsheets/' + spreadsheetId + '/values/' + encodeURIComponent(range) + '?valueInputOption=USER_ENTERED';
-  var resp = await fetch(url, {
-    method: 'PUT',
-    headers: {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'},
-    body: JSON.stringify({values: values})
-  });
-  var json = await resp.json();
-  if (!resp.ok) throw new Error(json.error && json.error.message ? json.error.message : resp.statusText);
-  return json;
-}
-
-loadSettings();
+load();
 </script>
 </body>
 </html>
