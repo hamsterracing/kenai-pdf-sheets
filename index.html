@@ -65,7 +65,7 @@ hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
   <div class="card">
     <div class="stoggle" onclick="tog()"><span>⚙ Настройки</span><span>▼</span></div>
     <div class="sbody" id="sb">
-      <div style="font-size:12px;color:var(--muted);padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:12px;">Anthropic API Key сохраняется только на время сессии браузера.</div>
+      <div style="font-size:12px;color:var(--muted);padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:12px;">Anthropic API Key сохраняется в этом браузере постоянно (localStorage).</div>
       <label>Anthropic API Key</label>
       <input type="password" id="akey" placeholder="sk-ant-..." />
       <label>Google Client ID</label>
@@ -111,11 +111,11 @@ var PROXY='https://kenai-pdf-proxy.i9030138800.workers.dev';
 
 function load(){
   ['gcid','surl'].forEach(function(id){var v=localStorage.getItem(id);if(v)document.getElementById(id).value=v;});
-  var k=sessionStorage.getItem('akey');if(k)document.getElementById('akey').value=k;
+  var k=localStorage.getItem('akey');if(k)document.getElementById('akey').value=k;
 }
 function save(){
   ['gcid','surl'].forEach(function(id){var v=document.getElementById(id).value.trim();if(v)localStorage.setItem(id,v);});
-  var k=document.getElementById('akey').value.trim();if(k)sessionStorage.setItem('akey',k);
+  var k=document.getElementById('akey').value.trim();if(k)localStorage.setItem('akey',k);
   var el=document.getElementById('sstatus');el.className='status success';el.textContent='✓ Сохранено';
   setTimeout(function(){el.className='status';},2000);
 }
@@ -141,7 +141,7 @@ function fm(n,cur){return (cur||'')+' '+Number(n).toLocaleString('ru-RU',{minimu
 
 async function parse(){
   if(!pdf64)return;
-  var ak=sessionStorage.getItem('akey')||document.getElementById('akey').value.trim();
+  var ak=localStorage.getItem('akey')||document.getElementById('akey').value.trim();
   if(!ak){st('ms','error','Укажи Anthropic API Key в настройках');tog();return;}
   var mk=parseFloat(document.getElementById('mk').value)||20;
   var pid=document.getElementById('pid').value.trim()||'TBD';
